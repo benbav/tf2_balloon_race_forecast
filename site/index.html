@@ -2236,7 +2236,9 @@
       grid.innerHTML = cols.join('') + line;
       const b = hourParts(hours[best].ts);
       const bestAt = best ? `${b.weekday} ${b.hour} ${b.dayPeriod} ${zone.toUpperCase()}` : 'right now';
-      $('#hourly-note').textContent = `Chance of a ${n}+ player lobby within each hour · likeliest ${bestAt}`;
+      const days = siteData.forecast.days;
+      $('#hourly-note').textContent = `Chance of a ${n}+ player lobby within each hour · likeliest ${bestAt}`
+        + (days ? ` · trained on ${days} day${days === 1 ? '' : 's'}` : '');
       const bh = hours[best];
       const next = hourParts(new Date(bh.ts).getTime() + 3600000);
       $('#hourly-explain').innerHTML = `<b>What the % means:</b> the chance that at least one server gets to ${n}+ players
