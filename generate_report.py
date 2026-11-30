@@ -9,7 +9,7 @@ import pandas as pd
 from balloon.config import LOBBY_PLAYERS
 from balloon.forecast import train_lobby_forecast
 from balloon.log import LOG_TIMEZONE, parse_log
-from balloon.rotation import rotation_summary
+from balloon.rotation import rotation_summary, save_short_run_servers, short_run_servers
 from balloon.scores import score_summary
 from balloon.voters import voter_summary
 from balloon.servers import is_dedicated, merge_relay_addresses
@@ -129,7 +129,7 @@ def in_zone(df):
 # Load and preprocess data: one row per 5-minute check, plus one row per active server per check
 def load_and_preprocess_data(file_path):
     with open(file_path, encoding='utf-8', errors='replace') as f:
-        checks, servers = parse_log(f)
+        checks, servers = parse_log(f, exclude=short_run_servers())
     df = add_time_columns(checks)
     server_df = add_time_columns(servers)
     server_df['dedicated'] = [is_dedicated(n, a) for n, a in zip(server_df['name'], server_df['addr'])]
@@ -945,9 +945,10 @@ def write_site_data(stats_by_zone, windows, forecast, heatmap_servers, hourly, t
 # The map rotation tracker's own section of the website (with the voter and top scorer leaderboards),
 # from its own logs
 def write_rotation_data():
-    summary = rotation_summary()
+    excluded = short_run_servers()
+    summary = rotation_summary(exclude=excluded)
     with open(os.path.join(OUTPUT_FOLDER, 'rotation.json'), 'w', encoding='utf-8') as f:
-        json.dump(dict(summary or {}, voters=voter_summary(), scorers=score_summary(),
+        json.dump(dict(summary or {}, voters=voter_summary(), scorers=score_summary(), short_run_servers=excluded,
                        updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')),
                   f, ensure_ascii=False, indent=1)
 
@@ -997,6 +998,10 @@ if __name__ == "__main__":
     if len(args) > 1:
         OUTPUT_FOLDER = args[1]
     os.makedirs(OUTPUT_FOLDER, exist_ok=True)
+    # First, so everything below leaves out today's short-run servers
+    for addr, s in save_short_run_servers().items():
+        print(f"Leaving out {s['name']} ({addr}): Balloon Race lasts {s['mean_minutes']} min on average, "
+              f"median {s['median_minutes']}, over {s['runs']} runs")
     graph_df, server_df = load_and_preprocess_data(log_path)
     unemployment = load_unemployment()
     earthquakes = load_earthquakes(graph_df['ts'].min())

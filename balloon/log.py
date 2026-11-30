@@ -10,8 +10,9 @@ PLAYERS_RE = re.compile(r'^(.*) : (\d+)$')
 
 
 # One row per 5-minute check (busiest server and its count), plus one row per active server per check.
-# Timestamps are left as logged strings.
-def parse_log(lines):
+# Timestamps are left as logged strings. Servers in `exclude` (addresses) are dropped, and each check's busiest
+# server is worked out again from the rest.
+def parse_log(lines, exclude=()):
     # Imported here so rotation_tracker.py, which runs all the time and only needs the regexes, stays small
     import pandas as pd
     checks, servers = [], []
@@ -30,8 +31,15 @@ def parse_log(lines):
         elif p := PLAYERS_RE.match(msg):
             checks[-1]['server_name'] = clean_name(p.group(1))
             checks[-1]['online_players'] = int(p.group(2))
-    return (pd.DataFrame(checks, columns=['ts', 'server_name', 'online_players']),
-            pd.DataFrame(servers, columns=['ts', 'addr', 'name', 'players']))
+    checks = pd.DataFrame(checks, columns=['ts', 'server_name', 'online_players'])
+    servers = pd.DataFrame(servers, columns=['ts', 'addr', 'name', 'players'])
+    if exclude:
+        servers = servers[~servers['addr'].isin(exclude)].reset_index(drop=True)
+        # Every check with anyone on has per-server lines, so the busiest of the rest is known
+        top = servers.sort_values('players').groupby('ts').last()
+        checks['online_players'] = checks['ts'].map(top['players']).fillna(0).astype(int)
+        checks['server_name'] = checks['ts'].map(top['name']).astype(object).where(lambda n: n.notna(), None)
+    return checks, servers
 
 
 # The end of the log, without reading the whole file

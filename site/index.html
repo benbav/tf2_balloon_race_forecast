@@ -2365,8 +2365,19 @@
 
     function renderRotation() {
       const box = $('#rotation');
-      box.innerHTML = rotationData ? `${renderVoters(rotationData.voters)}${renderScorers(rotationData.scorers)}` : '';
+      box.innerHTML = rotationData
+        ? `${renderVoters(rotationData.voters)}${renderScorers(rotationData.scorers)}${renderShortRuns(rotationData.short_run_servers)}`
+        : '';
       box.hidden = !box.innerHTML;
+    }
+
+    // Servers left out of the whole site because Balloon Race gets voted off there too fast to join
+    function renderShortRuns(s) {
+      const list = Object.values(s || {});
+      if (!list.length) return '';
+      return `<p class="note">Left out of this whole page and the Discord pings, because Balloon Race usually only lasts a
+        few minutes there: ${list.map((x) => `<strong>${esc(x.name)}</strong> (${x.mean_minutes} min on average over
+        ${x.runs} runs)`).join(', ')}.</p>`;
     }
 
     // Best score anyone has reached in a single game of Balloon Race, from every server on the map

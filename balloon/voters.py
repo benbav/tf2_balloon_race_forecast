@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from balloon.log import tail_lines
-from balloon.rotation import BALLOON_MAP
+from balloon.rotation import BALLOON_MAP, short_run_servers
 
 # Balloon Race voters: at every map change on a rotating server, rotation_tracker.py notes who was on right
 # before it. A map change only goes to Balloon Race when enough players vote for it, so players who are there
@@ -28,12 +28,18 @@ VOTER_MIN_SCORE = 3.0
 LEADERBOARD_SIZE = 10
 
 
+# Records from short-run servers (balloon/rotation.py) are left out: their voters and lobbies don't count
 def read_jsonl(path):
     try:
         with open(path, encoding='utf-8') as f:
-            return [json.loads(line) for line in f if line.strip()]
+            return drop_short_runs(json.loads(line) for line in f if line.strip())
     except FileNotFoundError:
         return []
+
+
+def drop_short_runs(records):
+    skip = short_run_servers()
+    return [r for r in records if r['addr'] not in skip]
 
 
 # Every map change logged so far: {ts, addr, from_map, to_map, before: [names], stayed: [names]}
@@ -49,7 +55,7 @@ def read_snapshots(path=SNAPSHOT_LOG_PATH):
 # The last few minutes of snapshots, without reading the whole log
 def recent_snapshots(path=SNAPSHOT_LOG_PATH):
     try:
-        return [json.loads(line) for line in tail_lines(path, SNAPSHOT_TAIL_BYTES) if line.strip()]
+        return drop_short_runs(json.loads(line) for line in tail_lines(path, SNAPSHOT_TAIL_BYTES) if line.strip())
     except FileNotFoundError:
         return []
 

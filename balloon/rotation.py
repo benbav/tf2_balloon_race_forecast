@@ -1,4 +1,6 @@
+import json
 import os
+import statistics
 from collections import Counter
 from datetime import timedelta
 
@@ -17,6 +19,14 @@ CHECK_MINUTES = 5
 MIN_REPEATS = 3
 RECENT_STINTS = 30
 RECENT_GAPS = 6
+# Short-run servers: rotating servers where Balloon Race is usually voted off before a lobby can get going.
+# A server whose Balloon Race runs (start to the next map's start, both changes seen) have a mean AND median
+# under SHORT_RUN_MINUTES, over at least SHORT_RUN_MIN_RUNS runs, is left out of everything: the charts, top
+# servers, live list, forecast, leaderboards and both Discord pings. The tracker keeps watching it, and
+# generate_report.py rechecks daily, so it comes back if its runs get longer. Logs are never edited.
+SHORT_RUN_MINUTES = 15
+SHORT_RUN_MIN_RUNS = 5
+SHORT_RUN_PATH = os.path.join(os.path.dirname(ROTATION_LOG_PATH), 'short_run_servers.json')
 
 
 # Runs of consecutive checks on the same map. An empty map means the server was offline.
@@ -76,8 +86,8 @@ def server_summary(rows):
     }
 
 
-# Summary of every tracked server for the website, or None before the tracker has logged anything
-def rotation_summary(log_path=ROTATION_LOG_PATH):
+# The tracker's log, sorted by time, or None before it has logged anything
+def read_rotation_log(log_path=ROTATION_LOG_PATH):
     # Imported here so rotation_tracker.py, which runs all the time and only needs the constants, stays small
     import pandas as pd
     try:
@@ -88,8 +98,59 @@ def rotation_summary(log_path=ROTATION_LOG_PATH):
         return None
     df['ts'] = pd.to_datetime(df['ts']).dt.tz_localize('UTC')
     df['players'] = pd.to_numeric(df['players'], errors='coerce').fillna(0).astype(int)
-    df = df.sort_values('ts')
-    servers = [server_summary(rows.reset_index(drop=True)) for _, rows in df.groupby('addr')]
+    return df.sort_values('ts')
+
+
+# Minutes from the start of each Balloon Race run to the start of the next map, for runs whose start and end
+# were both seen
+def balloon_run_minutes(rows):
+    stints = map_stints(rows)
+    return [(stints[i + 1]['start'] - s['start']).total_seconds() / 60
+            for i, s in enumerate(stints[:-1])
+            if s['map'] == BALLOON_MAP and s['follows'] and stints[i + 1]['follows']]
+
+
+# {addr: {name, runs, mean_minutes, median_minutes}} for every short-run server in the tracker's log
+def find_short_run_servers(log_path=ROTATION_LOG_PATH):
+    df = read_rotation_log(log_path)
+    found = {}
+    for addr, rows in ([] if df is None else df.groupby('addr')):
+        runs = balloon_run_minutes(rows.reset_index(drop=True))
+        if len(runs) < SHORT_RUN_MIN_RUNS:
+            continue
+        mean, median = statistics.mean(runs), statistics.median(runs)
+        if mean < SHORT_RUN_MINUTES and median < SHORT_RUN_MINUTES:
+            names = rows['name'][rows['name'] != '']
+            found[addr] = {'name': names.iloc[-1] if len(names) else addr, 'runs': len(runs),
+                           'mean_minutes': round(mean, 1), 'median_minutes': round(median, 1)}
+    return found
+
+
+# Rechecked daily by generate_report.py
+def save_short_run_servers(path=SHORT_RUN_PATH):
+    found = find_short_run_servers()
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(found, f, ensure_ascii=False, indent=1)
+    return found
+
+
+# The short-run servers as of the last daily report: {addr: {name, runs, mean_minutes, median_minutes}}
+def short_run_servers(path=SHORT_RUN_PATH):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+# Summary of every tracked server for the website, or None before the tracker has logged anything.
+# Servers in `exclude` are left out.
+def rotation_summary(log_path=ROTATION_LOG_PATH, exclude=()):
+    df = read_rotation_log(log_path)
+    if df is None:
+        return None
+    servers = [server_summary(rows.reset_index(drop=True)) for addr, rows in df.groupby('addr')
+               if addr not in exclude]
     # Most decided first, then the ones that have hit Balloon Race most
     order = {'fixed': 0, 'varies': 1, 'waiting': 2}
     servers.sort(key=lambda s: (order[s['verdict']], -s['visits']))

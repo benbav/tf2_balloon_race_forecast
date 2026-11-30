@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from balloon.config import LOBBY_PLAYERS
 from balloon.forecast import predict_now
+from balloon.rotation import short_run_servers
 from balloon.servers import clean_name, is_dedicated
 from balloon.voters import voters_on_now
 import subprocess
@@ -139,7 +140,8 @@ def main():
         datefmt='%Y-%m-%d %H:%M:%S'
     )
 
-    # Get the server list and check for players
+    # Get the server list and check for players. Every server is logged, but short-run servers (balloon/rotation.py)
+    # don't ping Discord or show on the website; the report and forecast leave them out when reading the log.
     servers = get_server_list()
     output_dict = {s['name']: s['players'] for s in servers}
     if any(value > 0 for value in output_dict.values()):
@@ -154,6 +156,8 @@ def main():
     else:
         logging.info('No one playing balloon race :(')
 
+    skip = short_run_servers()
+    servers = [s for s in servers if s['addr'] not in skip]
     notify_discord(servers)
     try:
         notify_voters()

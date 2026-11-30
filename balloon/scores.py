@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 import json
 import os
+from balloon.rotation import short_run_servers
 
 # Balloon Race top scorers: rotation_tracker.py reads every player's score from the server query on each server
 # that's on Balloon Race. A game is one player's continuous stay on the map; it ends when they leave, the map
@@ -68,9 +69,11 @@ def read_games(path=SCORE_LOG_PATH):
         return []
 
 
-# The website's top scorers: best score in a single game, with each player's total over every game
+# The website's top scorers: best score in a single game, with each player's total over every game.
+# Games on short-run servers (balloon/rotation.py) don't count.
 def score_summary(path=SCORE_LOG_PATH):
-    games = read_games(path)
+    skip = short_run_servers()
+    games = [g for g in read_games(path) if g['addr'] not in skip]
     players = {}
     for g in games:
         p = players.setdefault(g['player'], {'name': g['player'], 'best': 0, 'best_server': '', 'total': 0,

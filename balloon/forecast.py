@@ -8,7 +8,7 @@ from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from balloon.log import LOG_TIMEZONE, parse_log, tail_lines
-from balloon.rotation import ROTATION_COLUMNS, ROTATION_LOG_PATH
+from balloon.rotation import ROTATION_COLUMNS, ROTATION_LOG_PATH, short_run_servers
 from balloon.servers import merge_relay_addresses, relay_targets
 from balloon.voters import (SNAPSHOT_LOG_PATH, SNAPSHOT_STALE_MINUTES, read_changes, read_snapshots,
                             recent_snapshots, voters_waiting)
@@ -76,7 +76,8 @@ def add_voters(f, voter_rows):
     f['has_voter_data'] = (f['ts'] >= v['ts'].iloc[0]).astype(float)
 
 
-# The tracker's rotation log as rows of (ts in UTC, addr, humans); `tail_bytes` reads just the end of it
+# The tracker's rotation log as rows of (ts in UTC, addr, humans); `tail_bytes` reads just the end of it.
+# Short-run servers are left out.
 def read_rotation(path=ROTATION_LOG_PATH, tail_bytes=None):
     try:
         if tail_bytes:
@@ -87,7 +88,7 @@ def read_rotation(path=ROTATION_LOG_PATH, tail_bytes=None):
     except FileNotFoundError:
         return pd.DataFrame(columns=['ts', 'addr', 'humans'])
     r = pd.read_csv(io.StringIO(text), names=ROTATION_COLUMNS, header=None, usecols=['ts', 'addr', 'players', 'bots'])
-    r = r[r['ts'] != 'ts']
+    r = r[(r['ts'] != 'ts') & ~r['addr'].isin(short_run_servers())]
     r['ts'] = pd.to_datetime(r['ts'], errors='coerce').dt.tz_localize('UTC')
     # Offline servers are logged with 0 players
     players, bots = (pd.to_numeric(r[c], errors='coerce').fillna(0) for c in ('players', 'bots'))
@@ -329,7 +330,7 @@ def predict_now(log_path, model_path, snapshot_path=SNAPSHOT_LOG_PATH):
     except FileNotFoundError:
         return None
     cfg = saved['cfg']
-    checks, servers = parse_log(tail_lines(log_path, TAIL_BYTES))
+    checks, servers = parse_log(tail_lines(log_path, TAIL_BYTES), exclude=short_run_servers())
     if checks.empty:
         return None
     for frame in (checks, servers):

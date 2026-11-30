@@ -19,10 +19,10 @@ Ranked by how often they have a lobby going (as many players as the Discord ping
 | # | Server | Connect (paste in TF2 console) | Best time for a 10+ lobby | Best day | Has 10+ players | Has players | Avg players when on | Peak |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [TR]  Türk Ninjalar sunucusu | `connect 88.233.138.82:27017` | Sat · 9 AM – 11 AM MT (29%) | Saturday | 0% of checks | 0% of checks | 14.2 | 24 |
-| 2 | shounic trenches (USA Chicago) | `connect 193.243.190.25:27015` | Sun · 9 PM – 11 PM MT (38%) | Sunday | 0% of checks | 1% of checks | 27.7 | 98 |
-| 3 | Teekquel \| PLAY THE FUCKING TRACK | `connect 198.245.61.57:27015` | Fri · 6 PM – 8 PM MT (50%) | Friday | 0% of checks | 0% of checks | 7.3 | 16 |
-| 4 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (50%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
-| 5 | Bunny Archives // Vanilla+ | `connect 51.77.46.229:2501` | Sun · 2 PM – 4 PM MT (25%) | Sunday | 0% of checks | 0% of checks | 14.8 | 20 |
+| 2 | Teekquel \| PLAY THE FUCKING TRACK | `connect 198.245.61.57:27015` | Fri · 6 PM – 8 PM MT (50%) | Friday | 0% of checks | 0% of checks | 7.3 | 16 |
+| 3 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (50%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
+| 4 | Bunny Archives // Vanilla+ | `connect 51.77.46.229:2501` | Sun · 2 PM – 4 PM MT (25%) | Sunday | 0% of checks | 0% of checks | 14.8 | 20 |
+| 5 | [TR]  Türk Ninjalar sunucusu | `connect 78.181.34.157:27015` | Fri · 7 AM – 9 AM MT (20%) | Friday | 0% of checks | 0% of checks | 10.4 | 20 |
 
 To favorite one: Steam → View → Game Servers → Favorites → **+** and paste the address.
 <!-- TOP_SERVERS_END -->
@@ -39,6 +39,7 @@ To favorite one: Steam → View → Game Servers → Favorites → **+** and pas
   - It logs whichever map each one is on, plus its `sm_nextmap` when the server shares it, to `data/rotation_log.csv` (every 5 minutes and on every map change), so we can see whether Balloon Race comes up at a fixed spot in their map cycles.
   - At every map change it logs who was on right before and who was still there a few minutes later to `data/rotation_players.jsonl`, from the server's own player list (names only, no SteamIDs). Players who are there when it switches to Balloon Race far more often than the average player are probably voting for it (`balloon/voters.py`).
   - Every 5 minutes it logs who's on each one to `data/rotation_snapshots.jsonl` (on the server only), so the lobby forecast can count how many of those voters are sitting on a rotating server that isn't on Balloon Race yet. The forecast starts using that count once the snapshots cover two weeks and at least 25 checks had voters waiting.
+  - From its map log, `generate_report.py` finds the **short-run servers** daily (`balloon/rotation.py`): rotating servers where Balloon Race lasts under 15 minutes on both mean and median, over at least 5 runs, so it's usually voted off before anyone can join. They're listed in `data/short_run_servers.json` and left out of the charts, top servers, live list, forecast, leaderboards and both Discord pings. The logs still record them and the tracker keeps watching them, so a server comes back on its own if its runs get longer.
   - `generate_report.py` summarizes the voter log daily (`balloon/voters.py`) into the top 10 voter leaderboard at the bottom of the website. The map log is still summarized (`balloon/rotation.py`) into `rotation.json` but isn't shown on the site.
 - `balloon/` is the code both scripts share: reading the log (`log.py`), which servers are dedicated (`servers.py`) and the lobby forecast model (`forecast.py`).
 - `data/` holds the log and the voter log (tracked in git) plus files that aren't: the rotation log and player snapshots (they grow too fast for git, so they stay on the server), the trained model, the Discord ping state and the cached unemployment and earthquake data.
