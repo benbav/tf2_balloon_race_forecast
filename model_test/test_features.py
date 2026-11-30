@@ -124,7 +124,7 @@ def candidates(f, thr, cm):
 # Same as fc.rolling_evaluation, but keeps each check's probability so days can be resampled
 def rolling(ts, X, y):
     dates = ts.dt.date.to_numpy()
-    test_days = sorted(set(dates))[fc.EVAL_MIN_TRAIN_DAYS:][-fc.EVAL_MAX_DAYS:]
+    test_days = sorted(set(dates))[fc.EVAL_MIN_TRAIN_DAYS:]
     probs, idx = np.full(len(y), np.nan), []
     for day in test_days:
         start = pd.Timestamp(day).tz_localize(ts.dt.tz)

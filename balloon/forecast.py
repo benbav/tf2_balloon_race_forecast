@@ -44,10 +44,10 @@ ROTATION_STALE_MINUTES = 10
 FORECAST_MIN_ROTATION_DATES = 14
 # Live scoring reads this much of the end of the rotation log, many hours of every server
 ROTATION_TAIL_BYTES = 200_000
-# Rolling evaluation: each of the latest days (up to this many) is predicted by a model trained only
-# on the days before it, and at least this many earlier days are needed before a day is tested
-EVAL_MAX_DAYS = 14
-EVAL_MIN_TRAIN_DAYS = 2
+# Rolling evaluation: every day after the first EVAL_MIN_TRAIN_DAYS is predicted by a model trained only on the
+# days before it. With short-run servers left out, lobbies are rare (17 in 46 days on 2026-11-30), so testing only
+# the latest 14 days left as few as one lobby to score against; every day is tested instead.
+EVAL_MIN_TRAIN_DAYS = 7
 CALIBRATION_BINS = np.linspace(0, 1, 11)
 # The website's hourly strip: how many hours ahead (after "Now") the live status scores
 HOURLY_HOURS = 24
@@ -248,7 +248,7 @@ def calibration(y, probs):
 # checks without a lobby yet (the question that matters; checks already busy are easy).
 def rolling_evaluation(ts, X, y, players, threshold):
     dates = ts.dt.date.to_numpy()
-    test_days = sorted(set(dates))[EVAL_MIN_TRAIN_DAYS:][-EVAL_MAX_DAYS:]
+    test_days = sorted(set(dates))[EVAL_MIN_TRAIN_DAYS:]
     probs, guess, idx, used, fit_probs, fit_y = [], [], [], [], [], []
     for day in test_days:
         start = pd.Timestamp(day).tz_localize(ts.dt.tz)
