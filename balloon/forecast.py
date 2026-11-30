@@ -4,7 +4,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from balloon.log import LOG_TIMEZONE, parse_log, tail_lines
@@ -228,11 +228,17 @@ def scores(y, probs, guess):
     out.update(log_loss=round(log_loss(y, probs, labels=[0, 1]), 4),
                baseline_log_loss=round(log_loss(y, guess, labels=[0, 1]), 4),
                brier=round(float(brier_score_loss(y, probs)), 4),
-               baseline_brier=round(float(brier_score_loss(y, guess)), 4))
-    # AUC needs both outcomes
+               baseline_brier=round(float(brier_score_loss(y, guess)), 4),
+               base_rate=round(float(y.mean()), 4))
+    # The headline: how much better than always guessing the average, in log loss (0 = no better, below 0 = worse)
+    if out['baseline_log_loss']:
+        out['skill'] = round(1 - out['log_loss'] / out['baseline_log_loss'], 4)
+    # AUC needs both outcomes. With lobbies this rare, AUC looks good easily; PR-AUC (average precision) is
+    # how well the checks before a lobby are picked out, and guessing scores about base_rate on it
     if len(set(y)) == 2:
         auc = float(roc_auc_score(y, probs))
-        out.update(auc=round(auc, 3), gini=round(2 * auc - 1, 3))
+        out.update(auc=round(auc, 3), gini=round(2 * auc - 1, 3),
+                   pr_auc=round(float(average_precision_score(y, probs)), 4))
     return out
 
 
@@ -275,13 +281,18 @@ def rolling_evaluation(ts, X, y, players, threshold):
             'calibration': calibration(test_y, probs)}
 
 
-# Returns (info for the website, fit for the regression chart or None)
-def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes, timezone, model_path):
+# Every check with its features, for training: (check frame, voter rows, relay targets, merged server_df)
+def training_frame(df, server_df, threshold, check_minutes):
     voter_rows = voters_waiting(read_snapshots(), read_changes())
     # One relay server under several addresses counts as one server; the mapping is saved for live scoring
     targets = relay_targets(server_df)
     server_df = merge_relay_addresses(server_df, targets)
     f = check_frame(df, server_df, threshold, check_minutes, voter_rows, read_rotation())
+    return f, voter_rows, targets, server_df
+
+
+# Which inputs a model trained on the checks in `f` gets, and its training examples: (cfg, examples, X, y)
+def forecast_examples(f, voter_rows, holiday_dates, threshold, check_minutes, timezone, targets):
     dates = f['ts'].dt.date.drop_duplicates()
     rotation_on = f['has_rotation_data'] > 0
     weekday_dates = pd.to_datetime(dates).dt.dayofweek.value_counts().reindex(range(7), fill_value=0)
@@ -298,7 +309,13 @@ def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes,
                                 .median().reindex(range(24)).fillna(0)]}
     keep, y = lobby_labels(f, threshold, check_minutes)
     examples = f.iloc[keep].reset_index(drop=True)
-    X = feature_matrix(examples, cfg)
+    return cfg, examples, feature_matrix(examples, cfg), y
+
+
+# Returns (info for the website, fit for the regression chart or None)
+def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes, timezone, model_path):
+    f, voter_rows, targets, server_df = training_frame(df, server_df, threshold, check_minutes)
+    cfg, examples, X, y = forecast_examples(f, voter_rows, holiday_dates, threshold, check_minutes, timezone, targets)
     days = (f['ts'].max() - f['ts'].min()).days if len(f) else 0
     info = {'model': 'Logistic regression', 'horizon_minutes': FORECAST_MINUTES, 'threshold': threshold, 'timezone': timezone,
             'days': days, 'examples': int(len(y)), 'positives': int(y.sum()), 'servers': cfg['servers'],
@@ -311,9 +328,9 @@ def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes,
     if evaluation:
         info['evaluation'] = evaluation
         a, o = evaluation['all'], evaluation['no_lobby_yet']
-        print(f"Lobby forecast, {len(evaluation['test_days'])} test days: log loss {a['log_loss']:.3f} "
-              f"(base rate guess {a['baseline_log_loss']:.3f}), AUC {a.get('auc')}, Gini {a.get('gini')}; "
-              f"no lobby yet: AUC {o.get('auc')}, Gini {o.get('gini')}, {o['lobbies']} lobbies")
+        print(f"Lobby forecast, {len(evaluation['test_days'])} test days, {o['lobbies']} lobbies: "
+              f"no lobby yet {o.get('skill', 0):+.1%} vs guessing, PR-AUC {o.get('pr_auc')} "
+              f"(guessing {o['base_rate']}), AUC {o.get('auc')}; all checks AUC {a.get('auc')}")
     model = new_forecast_model().fit(X, y)
     info['top_features'] = top_features(model, cfg, server_df.groupby('addr')['name'].last().to_dict())
     trained = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
@@ -321,6 +338,27 @@ def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes,
     # Each training check's score (log-odds of a lobby) and what happened, for the regression chart
     fit = {'score': model.decision_function(X), 'y': y}
     return dict(info, ready=True, trained=trained), fit
+
+
+# The rolling test as the daily report would have scored it on each of `dates`, from only the checks logged
+# before that date. For redrawing the forecast history after a change to the data or the test
+# (generate_report.py --backfill-forecast-history). {date: (evaluation, days of data)}
+def backfill_evaluations(df, server_df, holiday_dates, threshold, check_minutes, timezone, dates):
+    f, voter_rows, targets, _ = training_frame(df, server_df, threshold, check_minutes)
+    out = {}
+    for date in dates:
+        cutoff = pd.Timestamp(date).tz_localize(f['ts'].dt.tz)
+        before = f[f['ts'] < cutoff].reset_index(drop=True)
+        utc_cutoff = cutoff.tz_convert('UTC').strftime('%Y-%m-%d %H:%M:%S')
+        voters = [r for r in voter_rows if r['ts'] < utc_cutoff]
+        cfg, examples, X, y = forecast_examples(before, voters, holiday_dates, threshold, check_minutes, timezone,
+                                                targets)
+        if len(y) < 100 or y.sum() < 3 or y.sum() == len(y):
+            continue
+        evaluation = rolling_evaluation(examples['ts'], X, y, examples['online_players'].to_numpy(), threshold)
+        if evaluation:
+            out[date] = (evaluation, (before['ts'].max() - before['ts'].min()).days)
+    return out
 
 
 # Chance of a lobby in the next hour as of the latest check in the log, or None if there's no model yet

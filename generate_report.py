@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import numpy as np
 import pandas as pd
 from balloon.config import LOBBY_PLAYERS
-from balloon.forecast import train_lobby_forecast
+from balloon.forecast import backfill_evaluations, train_lobby_forecast
 from balloon.log import LOG_TIMEZONE, parse_log
 from balloon.rotation import rotation_summary, save_short_run_servers, short_run_servers
 from balloon.scores import score_summary
@@ -259,9 +259,11 @@ def forecast_history_row(forecast, date):
         return None
     a, o = e['all'], e['no_lobby_yet']
     return {'date': date.isoformat(), 'test_days': len(e['test_days']), 'days': forecast['days'],
-            'auc': a.get('auc'), 'train_auc': e.get('train_auc'), 'log_loss': a['log_loss'], 'baseline_log_loss': a['baseline_log_loss'],
+            'lobbies': o.get('lobbies'), 'auc': a.get('auc'), 'train_auc': e.get('train_auc'),
+            'log_loss': a['log_loss'], 'baseline_log_loss': a['baseline_log_loss'], 'skill': a.get('skill'),
             'no_lobby_yet_auc': o.get('auc'), 'no_lobby_yet_log_loss': o.get('log_loss'),
-            'no_lobby_yet_baseline_log_loss': o.get('baseline_log_loss')}
+            'no_lobby_yet_baseline_log_loss': o.get('baseline_log_loss'), 'no_lobby_yet_skill': o.get('skill'),
+            'no_lobby_yet_pr_auc': o.get('pr_auc'), 'no_lobby_yet_base_rate': o.get('base_rate')}
 
 
 def read_forecast_history():
@@ -271,24 +273,30 @@ def read_forecast_history():
         return [json.loads(line) for line in f if line.strip()]
 
 
-# Adds (or replaces) the row for its date, keeping the file in date order
-def save_forecast_history(row):
-    rows = {r['date']: r for r in read_forecast_history()}
-    rows[row['date']] = row
+# Adds (or replaces) the rows for their dates, keeping the file in date order. With replace_all, the history
+# is only the given rows.
+def save_forecast_history(*new_rows, replace_all=False):
+    rows = {} if replace_all else {r['date']: r for r in read_forecast_history()}
+    rows.update((r['date'], r) for r in new_rows)
     with open(FORECAST_HISTORY_PATH, 'w', encoding='utf-8') as f:
         for date in sorted(rows):
             f.write(json.dumps(rows[date]) + '\n')
 
 
-# AUC and log loss of the forecast's rolling test, as scored each day, to see whether it improves with more data
+# The forecast's rolling test as scored each day, to see whether it improves with more data. Lobbies are rare,
+# so the headline is how much better than guessing it does in log loss, with PR-AUC beside AUC
 def generate_forecast_history(history):
-    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.1, subplot_titles=(
-        '<b>AUC</b> · higher is better, 0.5 is a coin flip', '<b>Log loss</b> · lower is better'))
+    fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.07, subplot_titles=(
+        '<b>AUC</b> · 0.5 is a coin flip', '<b>PR-AUC</b> · no lobby yet, dotted is guessing',
+        '<b>% better than guessing</b> · log loss'))
+    latest = history[-1] if history else {}
     fig.update_layout(base_layout(
         'Is the forecast getting better?',
-        'Each day, the last 14 days are each predicted by a model trained only on the days before; '
-        'dashed is how well those models score on their own training data',
-        height=460, showlegend=True,
+        'Every day after the first week, predicted by a model trained only on earlier days · '
+        'dashed = its score on its own training data'
+        + (f"<br>Latest: {latest.get('test_days')} test days with {latest['lobbies']} lobbies"
+           if latest.get('lobbies') is not None else ''),
+        height=480, showlegend=True,
         legend=dict(orientation='h', x=0, y=-0.18, font=dict(size=13, color=TEXT_PRIMARY)),
     ))
     fig.update_annotations(font=dict(size=14, color=TEXT_PRIMARY))
@@ -310,13 +318,20 @@ def generate_forecast_history(history):
                            showarrow=False, text=f"overfitting gap {gap['train_auc'] - gap['auc']:.2f}",
                            font=dict(size=12, color=TEXT_SECONDARY), row=1, col=1)
     fig.add_trace(line('no_lobby_yet_auc', 'Checks with no lobby up yet', SERIES[1], 'solid'), row=1, col=1)
-    fig.add_trace(line('log_loss', 'All checks', SERIES[0], 'solid', False), row=1, col=2)
-    fig.add_trace(line('no_lobby_yet_log_loss', 'No lobby yet', SERIES[1], 'solid', False), row=1, col=2)
-    fig.add_trace(line('baseline_log_loss', 'Always guessing the average', TEXT_SECONDARY, 'dot'), row=1, col=2)
+    fig.add_trace(line('no_lobby_yet_pr_auc', 'No lobby yet', SERIES[1], 'solid', False), row=1, col=2)
+    fig.add_trace(line('no_lobby_yet_base_rate', 'Always guessing the average', TEXT_SECONDARY, 'dot'), row=1, col=2)
+    pct = lambda key, name, color: go.Scatter(
+        x=dates, y=[None if r.get(key) is None else 100 * r[key] for r in history], name=name, mode='lines+markers',
+        showlegend=False, line=dict(color=color, width=3), marker=dict(size=6), hoverinfo='skip')
+    fig.add_trace(pct('skill', 'All checks', SERIES[0]), row=1, col=3)
+    fig.add_trace(pct('no_lobby_yet_skill', 'No lobby yet', SERIES[1]), row=1, col=3)
     fig.add_hline(y=0.5, line=dict(color=GRID, width=2), row=1, col=1)
+    fig.add_hline(y=0, line=dict(color=TEXT_SECONDARY, width=2, dash='dot'), row=1, col=3)
     fig.update_xaxes(showgrid=False, tickformat='%b %d', ticks='')
     fig.update_yaxes(gridcolor=GRID, zeroline=False, ticks='')
     fig.update_yaxes(range=[0.4, 1], row=1, col=1)
+    fig.update_yaxes(rangemode='tozero', row=1, col=2)
+    fig.update_yaxes(ticksuffix='%', row=1, col=3)
     save(fig, 'forecast_history.png')
 
 
@@ -992,7 +1007,7 @@ def publish_site():
 
 # Main workflow
 if __name__ == "__main__":
-    # Optional: generate_report.py [log_path [output_folder]] [--no-push] [--no-readme]
+    # Optional: generate_report.py [log_path [output_folder]] [--no-push] [--no-readme] [--backfill-forecast-history]
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     log_path = args[0] if args else LOG_PATH
     if len(args) > 1:
@@ -1049,7 +1064,15 @@ if __name__ == "__main__":
     forecast, fit = train_lobby_forecast(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES,
                                          ZONES[0][0], FORECAST_MODEL_PATH)
     generate_forecast_regression(fit, LOBBY_PLAYERS)
-    history_row = forecast_history_row(forecast, dt.datetime.now(ZoneInfo(ZONES[0][0])).date())
+    today = dt.datetime.now(ZoneInfo(ZONES[0][0])).date()
+    if '--backfill-forecast-history' in sys.argv:
+        # Rescore every day already in the history as it would be scored now, from the checks before that day
+        past = [dt.date.fromisoformat(r['date']) for r in read_forecast_history() if r['date'] < today.isoformat()]
+        scored = backfill_evaluations(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES, ZONES[0][0], past)
+        save_forecast_history(*[forecast_history_row({'evaluation': e, 'days': days}, d) for d, (e, days) in scored.items()],
+                              replace_all=True)
+        print(f'Forecast history: rescored {len(scored)} of {len(past)} days (the rest had too little data)')
+    history_row = forecast_history_row(forecast, today)
     if history_row:
         save_forecast_history(history_row)
     generate_forecast_history(read_forecast_history())

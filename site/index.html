@@ -2031,10 +2031,17 @@
     function forecastMetrics(f) {
       let text = `Trained on ${f.days} day${f.days === 1 ? '' : 's'} (${f.positives.toLocaleString()} checks before a lobby).`;
       const e = f.evaluation;
-      if (e?.all.auc != null) {
-        text += ` Tested day by day on ${e.test_days.length} days it hadn't seen yet: AUC ${e.all.auc.toFixed(2)}`;
-        if (e.no_lobby_yet.auc != null) text += `, ${e.no_lobby_yet.auc.toFixed(2)} when no lobby is up yet`;
-        text += ' (0.5 = coin flip).';
+      const o = e?.no_lobby_yet;
+      if (o?.skill != null) {
+        // Lobbies are rare, so lead with how much better than guessing it is, and always say how many lobbies that's from
+        const pct = (x) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1)}%`;
+        text += ` Tested day by day on ${e.test_days.length} days it hadn't seen yet, with ${o.lobbies} lobb${o.lobbies === 1 ? 'y' : 'ies'}:
+          when no lobby is up yet it's ${pct(o.skill)} better than always guessing the average (log loss)`;
+        if (o.pr_auc != null) text += `, PR-AUC ${o.pr_auc.toFixed(3)} (guessing gets ${o.base_rate.toFixed(3)})`;
+        if (o.auc != null) text += `, AUC ${o.auc.toFixed(2)} (0.5 = coin flip)`;
+        text += '.';
+      } else if (e?.all.auc != null) {
+        text += ` Tested day by day on ${e.test_days.length} days it hadn't seen yet: AUC ${e.all.auc.toFixed(2)} (0.5 = coin flip).`;
       }
       return text;
     }
