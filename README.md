@@ -18,10 +18,10 @@ Ranked by how often they have a lobby going (as many players as the Discord ping
 <!-- TOP_SERVERS_START -->
 | # | Server | Connect (paste in TF2 console) | Best time for a 10+ lobby | Best day | Has 10+ players | Has players | Avg players when on | Peak |
 |---|---|---|---|---|---|---|---|---|
-| 1 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Tue · 10 PM – 12 AM MT (100%) | Tuesday | 2% of checks | 3% of checks | 8.6 | 18 |
+| 1 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Tue · 10 PM – 12 AM MT (100%) | Tuesday | 1% of checks | 2% of checks | 8.6 | 18 |
 | 2 | [TR]  Türk Ninjalar sunucusu | `connect 88.233.138.82:27017` | Sat · 9 AM – 11 AM MT (25%) | Saturday | 0% of checks | 0% of checks | 14.2 | 24 |
 | 3 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (25%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
-| 4 | Teekquel \| PLAY THE FUCKING TRACK | `connect 198.245.61.57:27015` | Fri · 6 PM – 8 PM MT (33%) | Friday | 0% of checks | 0% of checks | 7.3 | 16 |
+| 4 | Teekquel \| PLAY THE FUCKING TRACK | `connect 198.245.61.57:27015` | Fri · 6 PM – 8 PM MT (25%) | Friday | 0% of checks | 0% of checks | 7.3 | 16 |
 | 5 | Bunny Archives // Vanilla+ | `connect 51.77.46.229:2501` | Sun · 2 PM – 4 PM MT (20%) | Sunday | 0% of checks | 0% of checks | 14.8 | 20 |
 
 To favorite one: Steam → View → Game Servers → Favorites → **+** and paste the address.
