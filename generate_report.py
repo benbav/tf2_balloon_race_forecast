@@ -6,7 +6,7 @@ import requests
 import plotly.graph_objects as go
 import numpy as np
 import pandas as pd
-from balloon.config import LOBBY_PLAYERS
+from balloon.config import FORECAST_PLAYERS, LOBBY_PLAYERS
 from balloon.forecast import backfill_evaluations, train_lobby_forecast
 from balloon.log import LOG_TIMEZONE, parse_log
 from balloon.rotation import rotation_summary, save_short_run_servers, short_run_servers
@@ -1061,14 +1061,14 @@ if __name__ == "__main__":
     stats = stats_by_zone[(TZ_LABEL.lower(), 'all')][0][:TOP_SERVER_COUNT]
     years = range(graph_df['ts'].min().year, graph_df['ts'].max().year + 2)
     holiday_dates = {d for dates in holiday_calendar(years).values() for d in dates}
-    forecast, fit = train_lobby_forecast(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES,
+    forecast, fit = train_lobby_forecast(graph_df, server_df, holiday_dates, FORECAST_PLAYERS, CHECK_MINUTES,
                                          ZONES[0][0], FORECAST_MODEL_PATH)
-    generate_forecast_regression(fit, LOBBY_PLAYERS)
+    generate_forecast_regression(fit, FORECAST_PLAYERS)
     today = dt.datetime.now(ZoneInfo(ZONES[0][0])).date()
     if '--backfill-forecast-history' in sys.argv:
         # Rescore every day already in the history as it would be scored now, from the checks before that day
         past = [dt.date.fromisoformat(r['date']) for r in read_forecast_history() if r['date'] < today.isoformat()]
-        scored = backfill_evaluations(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES, ZONES[0][0], past)
+        scored = backfill_evaluations(graph_df, server_df, holiday_dates, FORECAST_PLAYERS, CHECK_MINUTES, ZONES[0][0], past)
         save_forecast_history(*[forecast_history_row({'evaluation': e, 'days': days}, d) for d, (e, days) in scored.items()],
                               replace_all=True)
         print(f'Forecast history: rescored {len(scored)} of {len(past)} days (the rest had too little data)')

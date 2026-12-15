@@ -13,13 +13,14 @@ from balloon.servers import merge_relay_addresses, relay_targets
 from balloon.voters import (SNAPSHOT_LOG_PATH, SNAPSHOT_STALE_MINUTES, read_changes, read_snapshots,
                             recent_snapshots, voters_waiting)
 
-# "Will a lobby form?" model: chance some server hits `threshold`+ players within the next hour.
+# "Will a lobby form?" model: chance some server hits `threshold`+ players (FORECAST_PLAYERS) within the next hour.
 # The daily report trains it on the whole log and saves it; the 5-minute poller (main.py) loads it and
 # scores the latest check, so features can look back at recent checks. Both build features with
 # check_frame + feature_matrix, so training and live scoring always see the same inputs.
 FORECAST_MINUTES = 60
-# Servers that were the busiest most often get their own feature; the rest share one "other server" bucket
-FORECAST_SERVERS = 6
+# Servers that were the busiest most often get their own feature; the rest share one "other server" bucket.
+# Off: the servers that mattered in October don't now, and dropping them helped the rolling test (2026-12-15 audit)
+FORECAST_SERVERS = 0
 FORECAST_MIN_SERVER_CHECKS = 20
 # A feature that only a day or two of the log can teach just memorizes those days, so day of week and
 # holidays are left out until there's enough of each: until then it's weekend vs weekday, and no holiday flag
@@ -49,6 +50,10 @@ ROTATION_TAIL_BYTES = 200_000
 # the latest 14 days left as few as one lobby to score against; every day is tested instead.
 EVAL_MIN_TRAIN_DAYS = 7
 CALIBRATION_BINS = np.linspace(0, 1, 11)
+# Training weights halve every this many days back from the newest check, so the model follows how busy Balloon
+# Race is now rather than averaging in a busier past. On 2026-12-15 lobbies were dying off and the unweighted model
+# overpredicted; this was the biggest gain in the audit, on both the next hour and the hourly outlook.
+RECENCY_HALF_LIFE_DAYS = 21
 # The website's hourly strip: how many hours ahead (after "Now") the live status scores
 HOURLY_HOURS = 24
 
@@ -213,10 +218,18 @@ def pick_servers(addrs, players):
     return counts[counts >= FORECAST_MIN_SERVER_CHECKS].index[:FORECAST_SERVERS].tolist()
 
 
-# Strong regularization: with only a handful of lobbies to learn from, weaker settings (C=0.05 and up) were
-# overconfident and scored worse than guessing the base rate on checks without a lobby yet
+# Strong regularization: with only a handful of lobbies to learn from, weaker settings were overconfident and
+# scored worse than guessing the base rate on checks without a lobby yet. C=0.003 beat 0.01 on 2026-12-15 (66 days);
+# tree models (gradient boosting, random forest) still lost to it.
 def new_forecast_model():
-    return make_pipeline(StandardScaler(), LogisticRegression(C=0.01, max_iter=1000))
+    return make_pipeline(StandardScaler(), LogisticRegression(C=0.003, max_iter=2000))
+
+
+# Fit the forecast model with recent checks weighted more (RECENCY_HALF_LIFE_DAYS), averaging 1 per check
+def fit_forecast_model(ts, X, y):
+    age_days = ((ts.max() - ts).dt.total_seconds() / 86400).to_numpy()
+    w = 0.5 ** (age_days / RECENCY_HALF_LIFE_DAYS)
+    return new_forecast_model().fit(X, y, logisticregression__sample_weight=w * len(w) / w.sum())
 
 
 def scores(y, probs, guess):
@@ -262,7 +275,7 @@ def rolling_evaluation(ts, X, y, players, threshold):
         test = dates == day
         if train.sum() < 100 or len(set(y[train])) < 2 or not test.any():
             continue
-        model = new_forecast_model().fit(X[train], y[train])
+        model = fit_forecast_model(ts[train], X[train], y[train])
         probs.append(model.predict_proba(X[test])[:, 1])
         # The same model scored on the data it was fit on; its gap to the test score is the overfitting
         fit_probs.append(model.predict_proba(X[train])[:, 1])
@@ -317,7 +330,7 @@ def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes,
     f, voter_rows, targets, server_df = training_frame(df, server_df, threshold, check_minutes)
     cfg, examples, X, y = forecast_examples(f, voter_rows, holiday_dates, threshold, check_minutes, timezone, targets)
     days = (f['ts'].max() - f['ts'].min()).days if len(f) else 0
-    info = {'model': 'Logistic regression', 'horizon_minutes': FORECAST_MINUTES, 'threshold': threshold, 'timezone': timezone,
+    info = {'model': 'Logistic regression', 'recency_half_life_days': RECENCY_HALF_LIFE_DAYS, 'horizon_minutes': FORECAST_MINUTES, 'threshold': threshold, 'timezone': timezone,
             'days': days, 'examples': int(len(y)), 'positives': int(y.sum()), 'servers': cfg['servers'],
             'uses_day_of_week': cfg['use_days'], 'uses_holidays': cfg['use_holidays'], 'uses_voters': cfg['use_voters'],
             'uses_rotation': cfg['use_rotation']}
@@ -331,7 +344,7 @@ def train_lobby_forecast(df, server_df, holiday_dates, threshold, check_minutes,
         print(f"Lobby forecast, {len(evaluation['test_days'])} test days, {o['lobbies']} lobbies: "
               f"no lobby yet {o.get('skill', 0):+.1%} vs guessing, PR-AUC {o.get('pr_auc')} "
               f"(guessing {o['base_rate']}), AUC {o.get('auc')}; all checks AUC {a.get('auc')}")
-    model = new_forecast_model().fit(X, y)
+    model = fit_forecast_model(examples['ts'], X, y)
     info['top_features'] = top_features(model, cfg, server_df.groupby('addr')['name'].last().to_dict())
     trained = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     joblib.dump({'model': model, 'cfg': cfg, 'trained': trained}, model_path)

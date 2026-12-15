@@ -2075,7 +2075,8 @@
     function renderNextLobby() {
       const box = $('#next-lobby');
       const data = siteData?.lobby_windows;
-      const threshold = siteData?.forecast?.threshold ?? lobbyPlayers();
+      // The windows count lobbies (lobby_players), not the forecast's own threshold
+      const threshold = lobbyPlayers();
       if (!data?.[filter]) {
         box.textContent = '';
         return;
