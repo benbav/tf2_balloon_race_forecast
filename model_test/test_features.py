@@ -145,7 +145,7 @@ def main():
     df, server_df = gr.load_and_preprocess_data(gr.LOG_PATH)
     years = range(df['ts'].min().year, df['ts'].max().year + 2)
     hol = {d for ds in gr.holiday_calendar(years).values() for d in ds}
-    thr, cm = gr.FORECAST_PLAYERS, gr.CHECK_MINUTES
+    thr, cm = gr.LOBBY_PLAYERS, gr.CHECK_MINUTES
     vr = voters_waiting(read_snapshots(), read_changes())
     server_df = fc.merge_relay_addresses(server_df, fc.relay_targets(server_df))
     f = fc.check_frame(df, server_df, thr, cm, vr)

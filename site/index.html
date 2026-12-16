@@ -1665,7 +1665,7 @@
   <div class="content">
     <h1>WHEN ARE PEOPLE PLAYING BALLOON RACE????</h1>
     <p class="lede">Every TF2 server on <code>balloon_race_v2b</code> is checked every 5 minutes. Charts update daily until AWS declines my credit card.</p>
-    <p class="discord">Get relentlesly pinged when a <span class="lobby-players">10</span>+ player server is going: <a href="https://discord.gg/gdDVEeH7Y">join the Discord</a></p>
+    <p class="discord">Get relentlesly pinged when a <span class="ping-players">10</span>+ player server is going: <a href="https://discord.gg/gdDVEeH7Y">join the Discord</a></p>
 
     <div class="filter-bar">
       <div class="row">
@@ -1770,7 +1770,9 @@
     const STALE_MINUTES = 15;
     // One server with at least this many players is a lobby and sets off the alarm. The daily report sends the
     // real number (LOBBY_PLAYERS in balloon/config.py) in site_data.json; this is only used until that loads.
-    const DEFAULT_LOBBY_PLAYERS = 10;
+    const DEFAULT_LOBBY_PLAYERS = 6;
+    // Discord pings and the rotation tracker's servers go by their own threshold
+    const DEFAULT_PING_PLAYERS = 10;
     // Set to true to keep chaos mode on all the time, for testing
     const FORCE_CHAOS = false;
     // Chaos mode's soundtrack: James Brown, "Sex Machine", from the official
@@ -1854,6 +1856,7 @@
     let liveData = null;
 
     const lobbyPlayers = () => siteData?.lobby_players ?? DEFAULT_LOBBY_PLAYERS;
+    const pingPlayers = () => siteData?.ping_players ?? DEFAULT_PING_PLAYERS;
     const $ = (sel) => document.querySelector(sel);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const matches = (dedicated) => filter === 'all' || (filter === 'dedicated') === dedicated;
@@ -2075,7 +2078,6 @@
     function renderNextLobby() {
       const box = $('#next-lobby');
       const data = siteData?.lobby_windows;
-      // The windows count lobbies (lobby_players), not the forecast's own threshold
       const threshold = lobbyPlayers();
       if (!data?.[filter]) {
         box.textContent = '';
@@ -2411,7 +2413,7 @@
     function renderVoters(v) {
       if (!v) return '';
       const intro = `<h2>Balloon Race's most devoted/pathetic voters</h2>
-      <p class="note">At every map change on the rotating servers that have had a ${lobbyPlayers()}+ player Balloon Race
+      <p class="note">At every map change on the rotating servers that have had a ${pingPlayers()}+ player Balloon Race
         lobby, we note who was on right before it. These players are there when the vote goes Balloon Race at least
         ${v.min_score}× as often as the average player, so they're
         probably the ones voting for it. A player shows up here after being around for ${v.min_balloon_changes}
@@ -2657,6 +2659,7 @@
         if (res.ok) siteData = await res.json();
       } catch { /* charts still render without the table */ }
       document.querySelectorAll('.lobby-players').forEach((el) => { el.textContent = lobbyPlayers(); });
+      document.querySelectorAll('.ping-players').forEach((el) => { el.textContent = pingPlayers(); });
       renderUpdated();
       renderCharts();
       try {

@@ -13,7 +13,7 @@ from balloon.servers import merge_relay_addresses, relay_targets
 from balloon.voters import (SNAPSHOT_LOG_PATH, SNAPSHOT_STALE_MINUTES, read_changes, read_snapshots,
                             recent_snapshots, voters_waiting)
 
-# "Will a lobby form?" model: chance some server hits `threshold`+ players (FORECAST_PLAYERS) within the next hour.
+# "Will a lobby form?" model: chance some server hits `threshold`+ players (LOBBY_PLAYERS) within the next hour.
 # The daily report trains it on the whole log and saves it; the 5-minute poller (main.py) loads it and
 # scores the latest check, so features can look back at recent checks. Both build features with
 # check_frame + feature_matrix, so training and live scoring always see the same inputs.

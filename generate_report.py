@@ -6,7 +6,7 @@ import requests
 import plotly.graph_objects as go
 import numpy as np
 import pandas as pd
-from balloon.config import FORECAST_PLAYERS, LOBBY_PLAYERS
+from balloon.config import LOBBY_PLAYERS, PING_PLAYERS
 from balloon.forecast import backfill_evaluations, train_lobby_forecast
 from balloon.log import LOG_TIMEZONE, parse_log
 from balloon.rotation import rotation_summary, save_short_run_servers, short_run_servers
@@ -903,7 +903,7 @@ def update_readme(stats):
     if not pattern.search(readme):
         print('README markers not found; skipping top servers table')
         return
-    readme = re.sub(r'pinged when a \d+\+ player', f'pinged when a {LOBBY_PLAYERS}+ player', readme)
+    readme = re.sub(r'pinged when a \d+\+ player', f'pinged when a {PING_PLAYERS}+ player', readme)
     with open(README_PATH, 'w', encoding='utf-8') as f:
         f.write(pattern.sub(lambda _: section, readme))
 
@@ -937,7 +937,7 @@ def write_buzzfeed_data():
 
 # Top servers for each timezone and filter on the website
 def write_site_data(stats_by_zone, windows, forecast, heatmap_servers, hourly, tracked):
-    data = {'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'lobby_players': LOBBY_PLAYERS,
+    data = {'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'lobby_players': LOBBY_PLAYERS, 'ping_players': PING_PLAYERS,
             'top_servers': {}, 'heatmap_servers': heatmap_servers,
             'lobby_windows': {'timezone': ZONES[0][0], 'all_time': all_time_label(tracked), **windows}, 'forecast': forecast,
             'hourly_history': {'timezone': ZONES[0][0], **hourly}}
@@ -1061,14 +1061,14 @@ if __name__ == "__main__":
     stats = stats_by_zone[(TZ_LABEL.lower(), 'all')][0][:TOP_SERVER_COUNT]
     years = range(graph_df['ts'].min().year, graph_df['ts'].max().year + 2)
     holiday_dates = {d for dates in holiday_calendar(years).values() for d in dates}
-    forecast, fit = train_lobby_forecast(graph_df, server_df, holiday_dates, FORECAST_PLAYERS, CHECK_MINUTES,
+    forecast, fit = train_lobby_forecast(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES,
                                          ZONES[0][0], FORECAST_MODEL_PATH)
-    generate_forecast_regression(fit, FORECAST_PLAYERS)
+    generate_forecast_regression(fit, LOBBY_PLAYERS)
     today = dt.datetime.now(ZoneInfo(ZONES[0][0])).date()
     if '--backfill-forecast-history' in sys.argv:
         # Rescore every day already in the history as it would be scored now, from the checks before that day
         past = [dt.date.fromisoformat(r['date']) for r in read_forecast_history() if r['date'] < today.isoformat()]
-        scored = backfill_evaluations(graph_df, server_df, holiday_dates, FORECAST_PLAYERS, CHECK_MINUTES, ZONES[0][0], past)
+        scored = backfill_evaluations(graph_df, server_df, holiday_dates, LOBBY_PLAYERS, CHECK_MINUTES, ZONES[0][0], past)
         save_forecast_history(*[forecast_history_row({'evaluation': e, 'days': days}, d) for d, (e, days) in scored.items()],
                               replace_all=True)
         print(f'Forecast history: rescored {len(scored)} of {len(past)} days (the rest had too little data)')
