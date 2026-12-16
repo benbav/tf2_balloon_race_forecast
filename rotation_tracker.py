@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from balloon.config import PING_PLAYERS
+from balloon.config import LOBBY_PLAYERS
 from balloon.log import LINE_RE, SERVER_RE
 from balloon.rotation import BALLOON_MAP, ROTATION_COLUMNS, ROTATION_LOG_PATH
 from balloon.scores import ScoreKeeper
@@ -40,7 +40,7 @@ MAX_CHANGE_GAP = 300
 WATCH_LIST_SECONDS = 3600
 
 def proven_servers():
-    """Rotating servers with a fixed address that have had a PING_PLAYERS+ lobby on Balloon Race."""
+    """Rotating servers with a fixed address that have had a LOBBY_PLAYERS+ lobby on Balloon Race."""
     peaks, names = {}, {}
     with open(LOG_PATH, encoding='utf-8', errors='replace') as f:
         for line in f:
@@ -53,7 +53,7 @@ def proven_servers():
                 peaks[addr] = max(peaks.get(addr, 0), int(s.group(3)))
                 names[addr] = clean_name(s.group(2))
     return sorted(a for a, p in peaks.items()
-                  if p >= PING_PLAYERS and not a.startswith(RELAY_PREFIX) and not is_dedicated(names[a], a))
+                  if p >= LOBBY_PLAYERS and not a.startswith(RELAY_PREFIX) and not is_dedicated(names[a], a))
 
 def server_info(api_key, addr):
     """The server as Steam lists it right now, whatever map it's on, or None if it's offline."""

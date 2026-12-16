@@ -6,7 +6,7 @@ import requests
 import plotly.graph_objects as go
 import numpy as np
 import pandas as pd
-from balloon.config import LOBBY_PLAYERS, PING_PLAYERS
+from balloon.config import LOBBY_PLAYERS
 from balloon.forecast import backfill_evaluations, train_lobby_forecast
 from balloon.log import LOG_TIMEZONE, parse_log
 from balloon.rotation import rotation_summary, save_short_run_servers, short_run_servers
@@ -903,7 +903,7 @@ def update_readme(stats):
     if not pattern.search(readme):
         print('README markers not found; skipping top servers table')
         return
-    readme = re.sub(r'pinged when a \d+\+ player', f'pinged when a {PING_PLAYERS}+ player', readme)
+    readme = re.sub(r'pinged when a \d+\+ player', f'pinged when a {LOBBY_PLAYERS}+ player', readme)
     with open(README_PATH, 'w', encoding='utf-8') as f:
         f.write(pattern.sub(lambda _: section, readme))
 
@@ -937,7 +937,7 @@ def write_buzzfeed_data():
 
 # Top servers for each timezone and filter on the website
 def write_site_data(stats_by_zone, windows, forecast, heatmap_servers, hourly, tracked):
-    data = {'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'lobby_players': LOBBY_PLAYERS, 'ping_players': PING_PLAYERS,
+    data = {'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'lobby_players': LOBBY_PLAYERS,
             'top_servers': {}, 'heatmap_servers': heatmap_servers,
             'lobby_windows': {'timezone': ZONES[0][0], 'all_time': all_time_label(tracked), **windows}, 'forecast': forecast,
             'hourly_history': {'timezone': ZONES[0][0], **hourly}}

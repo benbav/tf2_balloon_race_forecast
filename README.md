@@ -31,11 +31,11 @@ To favorite one: Steam → View → Game Servers → Favorites → **+** and pas
 
 ### How it works
 
-- `main.py` runs every 5 minutes. It asks the Steam API which TF2 servers are on `balloon_race_v2b`, logs every server with human players (bots excluded) to `data/tf2_balloon_log.txt`, and scores the lobby forecast (the chance of a `LOBBY_PLAYERS` (6)+ player server within the hour). If `discord_webhook_url` is set, it posts to Discord when a server reaches `PING_PLAYERS` (10) or more players.
+- `main.py` runs every 5 minutes. It asks the Steam API which TF2 servers are on `balloon_race_v2b`, logs every server with human players (bots excluded) to `data/tf2_balloon_log.txt`, and scores the lobby forecast (the chance of a `LOBBY_PLAYERS` (6)+ player server within the hour). If `discord_webhook_url` is set, it posts to Discord when a server reaches `LOBBY_PLAYERS` (6) or more players.
 - `site/index.html` is the website, served free by GitHub Pages. It shows the charts, the top servers from `site/charts/site_data.json`, and the live server list.
 - `generate_report.py` runs once a day. It turns the log into the website's charts, retrains the lobby forecast, rewrites the top servers table, and pushes the README and log to `main`. Everything in `site/` goes to the `site` branch as a single commit that's replaced daily, so ~16MB of charts a day doesn't pile up in the history. The log lives in `main` so its history is never lost.
 - `main.py` also pushes the current server list to the `live` branch every check, the same single-commit way, for the website's "who's on now" list.
-- `rotation_tracker.py` runs all the time as a systemd service (`balloon-rotation.service`), separately from everything else. Every 30 seconds it looks up the rotating servers that have had a `PING_PLAYERS`+ player lobby on Balloon Race (fixed addresses only):
+- `rotation_tracker.py` runs all the time as a systemd service (`balloon-rotation.service`), separately from everything else. Every 30 seconds it looks up the rotating servers that have had a `LOBBY_PLAYERS`+ player lobby on Balloon Race (fixed addresses only):
   - It logs whichever map each one is on, plus its `sm_nextmap` when the server shares it, to `data/rotation_log.csv` (every 5 minutes and on every map change), so we can see whether Balloon Race comes up at a fixed spot in their map cycles.
   - At every map change it logs who was on right before and who was still there a few minutes later to `data/rotation_players.jsonl`, from the server's own player list (names only, no SteamIDs). Players who are there when it switches to Balloon Race far more often than the average player are probably voting for it (`balloon/voters.py`).
   - Every 5 minutes it logs who's on each one to `data/rotation_snapshots.jsonl` (on the server only), so the lobby forecast can count how many of those voters are sitting on a rotating server that isn't on Balloon Race yet. The forecast starts using that count once the snapshots cover two weeks and at least 25 checks had voters waiting.
@@ -71,7 +71,7 @@ Where to get each value:
 | Key | Where to get it |
 |---|---|
 | `steam_api_key` | Sign in at https://steamcommunity.com/dev/apikey, enter any domain name (e.g. `localhost`), and copy the key. |
-| `discord_webhook_url` | Optional. In Discord: channel settings (gear icon) → Integrations → Webhooks → New Webhook → Copy Webhook URL. Posts once when a server reaches `PING_PLAYERS` or more players, and again only after it empties out and refills. |
+| `discord_webhook_url` | Optional. In Discord: channel settings (gear icon) → Integrations → Webhooks → New Webhook → Copy Webhook URL. Posts once when a server reaches `LOBBY_PLAYERS` or more players, and again only after it empties out and refills. |
 
 **3. Test it**
 
@@ -100,7 +100,7 @@ The daily report pushes to GitHub, so the repo remote needs to use SSH (`git rem
 
 ### Settings
 
-- `balloon/config.py`: `LOBBY_PLAYERS` (how many players make a lobby: the website's charts, top servers, alarm and forecast, and the README table; everything picks it up on the next daily report) and `PING_PLAYERS` (the Discord ping and which servers the rotation tracker watches; restart the tracker after changing it)
+- `balloon/config.py`: `LOBBY_PLAYERS` (how many players make a lobby, the one setting for everything: Discord pings, the website's charts, top servers, alarm and forecast, the README table and which servers the rotation tracker watches; the website and forecast pick it up on the next daily report, the tracker after a restart)
 - `balloon/servers.py`: `DEDICATED_NAME_RE` / `DEDICATED_ADDRS` (which servers count as dedicated 24/7)
 - `balloon/log.py`: `LOG_TIMEZONE` (clock the log was written in)
 - `balloon/forecast.py`: `FORECAST_MINUTES` and the model's other settings
