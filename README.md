@@ -3,7 +3,7 @@
 
 ##### Checks every 5 minutes, charts update every day (times in Mountain Time)
 
-**Get relentlessly pinged when a 10+ player server is going: [join the Discord](https://discord.gg/gdDVEeH7Y)**
+**Get relentlessly pinged when a 6+ player server is going: [join the Discord](https://discord.gg/gdDVEeH7Y)**
 
 **Website with a live "who's on now" list and server filters: https://benbav.github.io/tf2_balloon_race_forecast/**
 
@@ -16,13 +16,13 @@ Example of the live lobby forecast (a static screenshot - on the website it upda
 Ranked by how often they have a lobby going (as many players as the Discord ping), then by how often anyone's on. Favorite these so they're one click away.
 
 <!-- TOP_SERVERS_START -->
-| # | Server | Connect (paste in TF2 console) | Best time for a 10+ lobby | Best day | Has 10+ players | Has players | Avg players when on | Peak |
+| # | Server | Connect (paste in TF2 console) | Best time for a 6+ lobby | Best day | Has 6+ players | Has players | Avg players when on | Peak |
 |---|---|---|---|---|---|---|---|---|
-| 1 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Wed · 12 AM – 2 AM MT (100%) | Tuesday | 0% of checks | 1% of checks | 8.6 | 18 |
+| 1 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Tue · 11 PM – 1 AM MT (50%) | Tuesday | 0% of checks | 1% of checks | 8.6 | 18 |
 | 2 | [TR]  Türk Ninjalar sunucusu | `connect 88.233.138.82:27017` | Sat · 9 AM – 11 AM MT (22%) | Saturday | 0% of checks | 0% of checks | 14.2 | 24 |
-| 3 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (20%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
-| 4 | Teekquel \| PLAY THE FUCKING TRACK | `connect 198.245.61.57:27015` | Fri · 6 PM – 8 PM MT (25%) | Friday | 0% of checks | 0% of checks | 7.3 | 16 |
-| 5 | Bunny Archives // Vanilla+ | `connect 51.77.46.229:2501` | Sun · 2 PM – 4 PM MT (17%) | Sunday | 0% of checks | 0% of checks | 14.8 | 20 |
+| 3 | Spanakopita | `connect 99.110.11.58:27015` | Sat · 8 PM – 10 PM MT (12%) | Saturday | 0% of checks | 0% of checks | 5.7 | 10 |
+| 4 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (20%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
+| 5 | [TR]  Türk Ninjalar sunucusu | `connect 78.181.34.157:27015` | Thu · 7 AM – 9 AM MT (14%) | Sunday | 0% of checks | 0% of checks | 10.4 | 20 |
 
 To favorite one: Steam → View → Game Servers → Favorites → **+** and paste the address.
 <!-- TOP_SERVERS_END -->
