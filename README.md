@@ -22,7 +22,7 @@ Ranked by how often they have a lobby going (as many players as the Discord ping
 | 2 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Tue · 11 PM – 1 AM MT (50%) | Tuesday | 0% of checks | 1% of checks | 8.6 | 18 |
 | 3 | Spanakopita | `connect 99.110.11.58:27015` | Sat · 8 PM – 10 PM MT (12%) | Saturday | 0% of checks | 0% of checks | 5.7 | 10 |
 | 4 | na.serveme.tf #638220 | `connect 169.254.214.237:28976` | Mon · 9 PM – 11 PM MT (20%) | Monday | 0% of checks | 0% of checks | 9.6 | 11 |
-| 5 | [TR]  Türk Ninjalar sunucusu | `connect 78.181.34.157:27015` | Fri · 7 AM – 9 AM MT (14%) | Sunday | 0% of checks | 0% of checks | 10.4 | 20 |
+| 5 | [TR]  Türk Ninjalar sunucusu | `connect 78.181.34.157:27015` | Sun · 12 PM – 2 PM MT (12%) | Sunday | 0% of checks | 0% of checks | 10.4 | 20 |
 
 To favorite one: Steam → View → Game Servers → Favorites → **+** and paste the address.
 <!-- TOP_SERVERS_END -->
