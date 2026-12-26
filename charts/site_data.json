@@ -1,0 +1,3541 @@
+{
+ "updated": "2026-12-26T06:07:00+00:00",
+ "lobby_players": 6,
+ "top_servers": {
+  "mt": {
+   "all": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 11 AM – 1 PM MT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 9 AM – 11 AM MT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Tue · 11 PM – 1 AM MT",
+     "best_time_pct": 0.333,
+     "best_day": "Tuesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 8 PM – 10 PM MT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 12 PM – 2 PM MT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 9 PM – 11 PM MT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 2 PM – 4 PM MT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 6 PM – 8 PM MT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Wed · 11 PM – 1 AM MT",
+     "best_time_pct": 0.2,
+     "best_day": "Wednesday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 8 PM – 10 PM MT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    }
+   ],
+   "dedicated": [
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 8 PM – 10 PM MT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "205.178.182.27:27024",
+     "best_time": "Thu · 10 PM – 12 AM MT",
+     "best_time_pct": 0.167,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.003,
+     "avg_players": 1.9,
+     "peak": 6
+    },
+    {
+     "name": "IdleServer.Com | BALLOON | BALLOON_01",
+     "addr": "108.181.244.76:48800",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.002,
+     "avg_players": 2.6,
+     "peak": 5
+    },
+    {
+     "name": "Wacky Races + Balloon Race 24/7 [ratland]",
+     "addr": "24.163.130.153:27017",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 1.2,
+     "peak": 2
+    }
+   ],
+   "rotating": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 11 AM – 1 PM MT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 9 AM – 11 AM MT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Tue · 11 PM – 1 AM MT",
+     "best_time_pct": 0.333,
+     "best_day": "Tuesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 8 PM – 10 PM MT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 12 PM – 2 PM MT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 9 PM – 11 PM MT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 2 PM – 4 PM MT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 6 PM – 8 PM MT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Wed · 11 PM – 1 AM MT",
+     "best_time_pct": 0.2,
+     "best_day": "Wednesday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Aar's Server | Map Testing | Virginia",
+     "addr": "169.254.112.56:12184",
+     "best_time": "Sat · 2 PM – 4 PM MT",
+     "best_time_pct": 0.091,
+     "best_day": "Saturday",
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 24.7,
+     "peak": 26
+    }
+   ]
+  },
+  "et": {
+   "all": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 1 PM – 3 PM ET",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 11 AM – 1 PM ET",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Wed · 1 AM – 3 AM ET",
+     "best_time_pct": 0.333,
+     "best_day": "Wednesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 10 PM – 12 AM ET",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 2 PM – 4 PM ET",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 11 PM – 1 AM ET",
+     "best_time_pct": 0.167,
+     "best_day": "Tuesday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 4 PM – 6 PM ET",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 8 PM – 10 PM ET",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Thu · 1 AM – 3 AM ET",
+     "best_time_pct": 0.2,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 10 PM – 12 AM ET",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    }
+   ],
+   "dedicated": [
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 10 PM – 12 AM ET",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "205.178.182.27:27024",
+     "best_time": "Fri · 12 AM – 2 AM ET",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.003,
+     "avg_players": 1.9,
+     "peak": 6
+    },
+    {
+     "name": "IdleServer.Com | BALLOON | BALLOON_01",
+     "addr": "108.181.244.76:48800",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.002,
+     "avg_players": 2.6,
+     "peak": 5
+    },
+    {
+     "name": "Wacky Races + Balloon Race 24/7 [ratland]",
+     "addr": "24.163.130.153:27017",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 1.2,
+     "peak": 2
+    }
+   ],
+   "rotating": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 1 PM – 3 PM ET",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 11 AM – 1 PM ET",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Wed · 1 AM – 3 AM ET",
+     "best_time_pct": 0.333,
+     "best_day": "Wednesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 10 PM – 12 AM ET",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 2 PM – 4 PM ET",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 11 PM – 1 AM ET",
+     "best_time_pct": 0.167,
+     "best_day": "Tuesday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 4 PM – 6 PM ET",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 8 PM – 10 PM ET",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Thu · 1 AM – 3 AM ET",
+     "best_time_pct": 0.2,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Aar's Server | Map Testing | Virginia",
+     "addr": "169.254.112.56:12184",
+     "best_time": "Sat · 4 PM – 6 PM ET",
+     "best_time_pct": 0.091,
+     "best_day": "Saturday",
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 24.7,
+     "peak": 26
+    }
+   ]
+  },
+  "ct": {
+   "all": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 12 PM – 2 PM CT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 10 AM – 12 PM CT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Wed · 12 AM – 2 AM CT",
+     "best_time_pct": 0.333,
+     "best_day": "Wednesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 9 PM – 11 PM CT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 1 PM – 3 PM CT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 10 PM – 12 AM CT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 3 PM – 5 PM CT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 7 PM – 9 PM CT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Thu · 12 AM – 2 AM CT",
+     "best_time_pct": 0.2,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 9 PM – 11 PM CT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    }
+   ],
+   "dedicated": [
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 9 PM – 11 PM CT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "205.178.182.27:27024",
+     "best_time": "Thu · 11 PM – 1 AM CT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.003,
+     "avg_players": 1.9,
+     "peak": 6
+    },
+    {
+     "name": "IdleServer.Com | BALLOON | BALLOON_01",
+     "addr": "108.181.244.76:48800",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.002,
+     "avg_players": 2.6,
+     "peak": 5
+    },
+    {
+     "name": "Wacky Races + Balloon Race 24/7 [ratland]",
+     "addr": "24.163.130.153:27017",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 1.2,
+     "peak": 2
+    }
+   ],
+   "rotating": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 12 PM – 2 PM CT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 10 AM – 12 PM CT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Wed · 12 AM – 2 AM CT",
+     "best_time_pct": 0.333,
+     "best_day": "Wednesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 9 PM – 11 PM CT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 1 PM – 3 PM CT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 10 PM – 12 AM CT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 3 PM – 5 PM CT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 7 PM – 9 PM CT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Thu · 12 AM – 2 AM CT",
+     "best_time_pct": 0.2,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Aar's Server | Map Testing | Virginia",
+     "addr": "169.254.112.56:12184",
+     "best_time": "Sat · 3 PM – 5 PM CT",
+     "best_time_pct": 0.091,
+     "best_day": "Saturday",
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 24.7,
+     "peak": 26
+    }
+   ]
+  },
+  "pt": {
+   "all": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 10 AM – 12 PM PT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 8 AM – 10 AM PT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Tue · 10 PM – 12 AM PT",
+     "best_time_pct": 0.333,
+     "best_day": "Tuesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 7 PM – 9 PM PT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 11 AM – 1 PM PT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 8 PM – 10 PM PT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 1 PM – 3 PM PT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 5 PM – 7 PM PT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Wed · 10 PM – 12 AM PT",
+     "best_time_pct": 0.2,
+     "best_day": "Wednesday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 7 PM – 9 PM PT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    }
+   ],
+   "dedicated": [
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "45.88.229.19:27024",
+     "best_time": "Sun · 7 PM – 9 PM PT",
+     "best_time_pct": 0.091,
+     "best_day": "Sunday",
+     "pct_busy": 0.0,
+     "pct_active": 0.114,
+     "avg_players": 1.2,
+     "peak": 6
+    },
+    {
+     "name": "Balloon Race 24/7",
+     "addr": "205.178.182.27:27024",
+     "best_time": "Thu · 9 PM – 11 PM PT",
+     "best_time_pct": 0.167,
+     "best_day": "Thursday",
+     "pct_busy": 0.0,
+     "pct_active": 0.003,
+     "avg_players": 1.9,
+     "peak": 6
+    },
+    {
+     "name": "IdleServer.Com | BALLOON | BALLOON_01",
+     "addr": "108.181.244.76:48800",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.002,
+     "avg_players": 2.6,
+     "peak": 5
+    },
+    {
+     "name": "Wacky Races + Balloon Race 24/7 [ratland]",
+     "addr": "24.163.130.153:27017",
+     "best_time": null,
+     "best_time_pct": 0.0,
+     "best_day": null,
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 1.2,
+     "peak": 2
+    }
+   ],
+   "rotating": [
+    {
+     "name": "MTRN.HU #1 | TRADE | HUN",
+     "addr": "94.156.37.164:27065",
+     "best_time": "Tue · 10 AM – 12 PM PT",
+     "best_time_pct": 1.0,
+     "best_day": "Tuesday",
+     "pct_busy": 0.007,
+     "pct_active": 0.007,
+     "avg_players": 20.1,
+     "peak": 26
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "88.233.138.82:27017",
+     "best_time": "Sat · 8 AM – 10 AM PT",
+     "best_time_pct": 0.2,
+     "best_day": "Saturday",
+     "pct_busy": 0.003,
+     "pct_active": 0.003,
+     "avg_players": 14.2,
+     "peak": 24
+    },
+    {
+     "name": "na.serveme.tf #640007",
+     "addr": "169.254.196.167:26144",
+     "best_time": "Tue · 10 PM – 12 AM PT",
+     "best_time_pct": 0.333,
+     "best_day": "Tuesday",
+     "pct_busy": 0.002,
+     "pct_active": 0.004,
+     "avg_players": 8.6,
+     "peak": 18
+    },
+    {
+     "name": "Spanakopita",
+     "addr": "99.110.11.58:27015",
+     "best_time": "Sat · 7 PM – 9 PM PT",
+     "best_time_pct": 0.111,
+     "best_day": "Saturday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 10
+    },
+    {
+     "name": "[TR]  Türk Ninjalar sunucusu",
+     "addr": "78.181.34.157:27015",
+     "best_time": "Sun · 11 AM – 1 PM PT",
+     "best_time_pct": 0.111,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 10.4,
+     "peak": 20
+    },
+    {
+     "name": "na.serveme.tf #638220",
+     "addr": "169.254.214.237:28976",
+     "best_time": "Mon · 8 PM – 10 PM PT",
+     "best_time_pct": 0.167,
+     "best_day": "Monday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 9.6,
+     "peak": 11
+    },
+    {
+     "name": "Bunny Archives // Vanilla+",
+     "addr": "51.77.46.229:2501",
+     "best_time": "Sun · 1 PM – 3 PM PT",
+     "best_time_pct": 0.143,
+     "best_day": "Sunday",
+     "pct_busy": 0.001,
+     "pct_active": 0.001,
+     "avg_players": 14.8,
+     "peak": 20
+    },
+    {
+     "name": "Teekquel | PLAY THE FUCKING TRACK",
+     "addr": "198.245.61.57:27015",
+     "best_time": "Fri · 5 PM – 7 PM PT",
+     "best_time_pct": 0.167,
+     "best_day": "Friday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 7.3,
+     "peak": 16
+    },
+    {
+     "name": "Azure's Testing Grounds",
+     "addr": "172.236.102.13:27015",
+     "best_time": "Wed · 10 PM – 12 AM PT",
+     "best_time_pct": 0.2,
+     "best_day": "Wednesday",
+     "pct_busy": 0.0,
+     "pct_active": 0.001,
+     "avg_players": 5.7,
+     "peak": 7
+    },
+    {
+     "name": "Aar's Server | Map Testing | Virginia",
+     "addr": "169.254.112.56:12184",
+     "best_time": "Sat · 1 PM – 3 PM PT",
+     "best_time_pct": 0.091,
+     "best_day": "Saturday",
+     "pct_busy": 0.0,
+     "pct_active": 0.0,
+     "avg_players": 24.7,
+     "peak": 26
+    }
+   ]
+  }
+ },
+ "heatmap_servers": {
+  "all": [
+   {
+    "name": "MTRN.HU #1 | TRADE | HUN",
+    "addr": "94.156.37.164:27065"
+   },
+   {
+    "name": "[TR]  Türk Ninjalar sunucusu",
+    "addr": "88.233.138.82:27017"
+   },
+   {
+    "name": "na.serveme.tf #640007",
+    "addr": "169.254.196.167:26144"
+   },
+   {
+    "name": "Spanakopita",
+    "addr": "99.110.11.58:27015"
+   },
+   {
+    "name": "[TR]  Türk Ninjalar sunucusu",
+    "addr": "78.181.34.157:27015"
+   },
+   {
+    "name": "na.serveme.tf #638220",
+    "addr": "169.254.214.237:28976"
+   },
+   {
+    "name": "Bunny Archives // Vanilla+",
+    "addr": "51.77.46.229:2501"
+   },
+   {
+    "name": "Teekquel | PLAY THE FUCKING TRACK",
+    "addr": "198.245.61.57:27015"
+   },
+   {
+    "name": "Azure's Testing Grounds",
+    "addr": "172.236.102.13:27015"
+   },
+   {
+    "name": "Balloon Race 24/7",
+    "addr": "45.88.229.19:27024"
+   }
+  ],
+  "dedicated": [
+   {
+    "name": "Balloon Race 24/7",
+    "addr": "45.88.229.19:27024"
+   },
+   {
+    "name": "Balloon Race 24/7",
+    "addr": "205.178.182.27:27024"
+   }
+  ],
+  "rotating": [
+   {
+    "name": "MTRN.HU #1 | TRADE | HUN",
+    "addr": "94.156.37.164:27065"
+   },
+   {
+    "name": "[TR]  Türk Ninjalar sunucusu",
+    "addr": "88.233.138.82:27017"
+   },
+   {
+    "name": "na.serveme.tf #640007",
+    "addr": "169.254.196.167:26144"
+   },
+   {
+    "name": "Spanakopita",
+    "addr": "99.110.11.58:27015"
+   },
+   {
+    "name": "[TR]  Türk Ninjalar sunucusu",
+    "addr": "78.181.34.157:27015"
+   },
+   {
+    "name": "na.serveme.tf #638220",
+    "addr": "169.254.214.237:28976"
+   },
+   {
+    "name": "Bunny Archives // Vanilla+",
+    "addr": "51.77.46.229:2501"
+   },
+   {
+    "name": "Teekquel | PLAY THE FUCKING TRACK",
+    "addr": "198.245.61.57:27015"
+   },
+   {
+    "name": "Azure's Testing Grounds",
+    "addr": "172.236.102.13:27015"
+   },
+   {
+    "name": "Aar's Server | Map Testing | Virginia",
+    "addr": "169.254.112.56:12184"
+   }
+  ]
+ },
+ "lobby_windows": {
+  "timezone": "America/Denver",
+  "all_time": "All time: 77 days (~3 months) since Oct 9, 2026",
+  "all": [
+   {
+    "start": 36,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 21,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 129,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 133,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 164,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   }
+  ],
+  "dedicated": [
+   {
+    "start": 164,
+    "pct": 0.091,
+    "days": 1,
+    "seen": 11
+   },
+   {
+    "start": 94,
+    "pct": 0.091,
+    "days": 1,
+    "seen": 11
+   },
+   {
+    "start": 14,
+    "pct": 0.091,
+    "days": 1,
+    "seen": 11
+   },
+   {
+    "start": 130,
+    "pct": 0.091,
+    "days": 1,
+    "seen": 11
+   },
+   {
+    "start": 142,
+    "pct": 0.091,
+    "days": 1,
+    "seen": 11
+   }
+  ],
+  "rotating": [
+   {
+    "start": 36,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 21,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 129,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 133,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   },
+   {
+    "start": 139,
+    "pct": 0.182,
+    "days": 2,
+    "seen": 11
+   }
+  ]
+ },
+ "forecast": {
+  "model": "Logistic regression",
+  "recency_half_life_days": 21,
+  "horizon_minutes": 60,
+  "threshold": 6,
+  "timezone": "America/Denver",
+  "days": 77,
+  "examples": 22372,
+  "positives": 548,
+  "servers": [],
+  "uses_day_of_week": true,
+  "uses_holidays": true,
+  "uses_voters": false,
+  "uses_rotation": true,
+  "evaluation": {
+   "method": "rolling by day",
+   "test_days": [
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "all": {
+    "examples": 20431,
+    "positives": 462,
+    "lobbies": 27,
+    "log_loss": 0.0845,
+    "baseline_log_loss": 0.1098,
+    "brier": 0.0175,
+    "baseline_brier": 0.0222,
+    "base_rate": 0.0226,
+    "skill": 0.2304,
+    "auc": 0.778,
+    "gini": 0.556,
+    "pr_auc": 0.3193
+   },
+   "train_auc": 0.823,
+   "no_lobby_yet": {
+    "examples": 20277,
+    "positives": 335,
+    "lobbies": 27,
+    "log_loss": 0.0808,
+    "baseline_log_loss": 0.0904,
+    "brier": 0.0161,
+    "baseline_brier": 0.0166,
+    "base_rate": 0.0165,
+    "skill": 0.1062,
+    "auc": 0.695,
+    "gini": 0.39,
+    "pr_auc": 0.0409
+   },
+   "calibration": [
+    {
+     "from": 0.0,
+     "to": 0.1,
+     "checks": 20202,
+     "predicted": 0.022,
+     "actual": 0.016
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "checks": 78,
+     "predicted": 0.123,
+     "actual": 0.09
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "checks": 5,
+     "predicted": 0.241,
+     "actual": 1.0
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "checks": 16,
+     "predicted": 0.356,
+     "actual": 0.75
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "checks": 21,
+     "predicted": 0.463,
+     "actual": 0.81
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "checks": 16,
+     "predicted": 0.548,
+     "actual": 0.688
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "checks": 20,
+     "predicted": 0.656,
+     "actual": 0.85
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "checks": 47,
+     "predicted": 0.761,
+     "actual": 0.83
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "checks": 19,
+     "predicted": 0.847,
+     "actual": 1.0
+    },
+    {
+     "from": 0.9,
+     "to": 1.0,
+     "checks": 7,
+     "predicted": 0.914,
+     "actual": 0.857
+    }
+   ]
+  },
+  "top_features": [
+   {
+    "name": "Time of day",
+    "weight": 0.271,
+    "direction": null
+   },
+   {
+    "name": "Day of the week",
+    "weight": 0.223,
+    "direction": null
+   },
+   {
+    "name": "Players on rotating servers",
+    "weight": 0.214,
+    "direction": null
+   },
+   {
+    "name": "Players on the busiest server",
+    "weight": 0.193,
+    "direction": "up"
+   },
+   {
+    "name": "Players on all servers",
+    "weight": 0.189,
+    "direction": "up"
+   },
+   {
+    "name": "Holiday",
+    "weight": 0.139,
+    "direction": "down"
+   }
+  ],
+  "ready": true,
+  "trained": "2026-12-26T06:06:50+00:00"
+ },
+ "hourly_history": {
+  "timezone": "America/Denver",
+  "all": [
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ]
+  ],
+  "dedicated": [
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ]
+  ],
+  "rotating": [
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    11
+   ]
+  ]
+ }
+}
