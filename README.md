@@ -18,9 +18,9 @@ Ranked by how often they have a lobby going (as many players as the Discord ping
 <!-- TOP_SERVERS_START -->
 | # | Server | Connect (paste in TF2 console) | Best time for a 6+ lobby | Best day | Has 6+ players | Has players | Avg players when on | Peak |
 |---|---|---|---|---|---|---|---|---|
-| 1 | MTRN.HU #1 \| TRADE \| HUN | `connect 94.156.37.164:27065` | Sun · 1 PM – 3 PM MT (100%) | Sunday | 1% of checks | 1% of checks | 13.4 | 26 |
+| 1 | MTRN.HU #1 \| TRADE \| HUN | `connect 94.156.37.164:27065` | Sun · 1 PM – 3 PM MT (100%) | Sunday | 0% of checks | 1% of checks | 13.4 | 26 |
 | 2 | [TR]  Türk Ninjalar sunucusu | `connect 88.233.138.82:27017` | Sat · 9 AM – 11 AM MT (18%) | Saturday | 0% of checks | 0% of checks | 14.2 | 24 |
-| 3 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Wed · 12 AM – 2 AM MT (33%) | Tuesday | 0% of checks | 0% of checks | 8.6 | 18 |
+| 3 | na.serveme.tf #640007 | `connect 169.254.196.167:26144` | Tue · 11 PM – 1 AM MT (25%) | Tuesday | 0% of checks | 0% of checks | 8.6 | 18 |
 | 4 | Spanakopita v2 | `connect 99.110.11.58:27015` | Sat · 8 PM – 10 PM MT (10%) | Saturday | 0% of checks | 0% of checks | 5.4 | 10 |
 | 5 | [TR]  Türk Ninjalar sunucusu | `connect 78.181.34.157:27015` | Thu · 7 AM – 9 AM MT (11%) | Sunday | 0% of checks | 0% of checks | 10.4 | 20 |
 
